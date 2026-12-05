@@ -1,0 +1,60 @@
+pipeline {
+    agent {
+        node {
+          label 'ROBOSHOP'
+        }
+    }
+    stages {
+        stage('read the version') {
+            steps {
+                script {
+                    def packageJson = readJSON file: 'package.json'
+                    def appVersion = packageJson.version
+                    echo "Version: ${appVersion}"
+
+                }
+
+            }
+           
+        }
+        stage('install dependencies'){
+           steps {
+               script {
+                  npm install
+                }
+           }
+        }
+
+        stage('unit test'){
+           steps {
+               script {
+                  echo "perform unit testing"
+               }
+           }
+        }
+
+        stage('SonarQube analysis') {
+            environment {
+              SCANNER_HOME = tool 'Sonar-scanner'
+            }
+            steps {
+                withSonarQubeEnv(installationName: 'Sonar') {
+                    sh "$SCANNER_HOME/bin/sonar-scanner"
+                }
+                    
+            }
+        }
+        stage('SQuality Gate') {
+            steps {
+                script {
+                   timeout(time: 1, unit: 'MINUTES') {
+                   waitForQualityGate abortPipeline: true
+
+                }
+                
+            }
+        }
+
+        
+    }
+}
