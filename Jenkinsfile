@@ -20,7 +20,10 @@ pipeline {
         stage('install dependencies'){
            steps {
                script {
-                  npm install
+                  sh """
+                    npm install
+                  """
+                  
                 }
            }
         }
