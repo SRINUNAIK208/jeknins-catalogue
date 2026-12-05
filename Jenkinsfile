@@ -38,10 +38,10 @@ pipeline {
 
         stage('SonarQube analysis') {
             environment {
-              SCANNER_HOME = tool 'Sonar-scanner'
+              SCANNER_HOME = tool 'sonar-8.5'
             }
             steps {
-                withSonarQubeEnv(installationName: 'Sonar') {
+                withSonarQubeEnv(installationName: 'sonarqube') {
                     sh "$SCANNER_HOME/bin/sonar-scanner"
                 }
                     
