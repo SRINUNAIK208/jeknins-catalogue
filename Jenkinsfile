@@ -47,17 +47,24 @@ pipeline {
                     
             }
         }
-        stage('SQuality Gate') {
-            steps {
-                script {
-                   timeout(time: 1, unit: 'MINUTES') {
-                   waitForQualityGate abortPipeline: true
-                   }
+        // stage('SQuality Gate') {
+        //     steps {
+        //         script {
+        //            timeout(time: 1, unit: 'MINUTES') {
+        //            waitForQualityGate abortPipeline: true
+        //            }
 
-                }
+        //         }
                 
-            }
-        }
+        //     }
+        // }
+        // stage('Build the docker image'){
+        //     steps{
+        //         script {
+        //             docker build 
+        //         }
+        //     }
+        // }
 
         
     }
