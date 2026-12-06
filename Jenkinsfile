@@ -31,7 +31,9 @@ pipeline {
         stage('unit test'){
            steps {
                script {
-                  echo "perform unit testing"
+                  sh """
+                    npm test
+                  """
                }
            }
         }
